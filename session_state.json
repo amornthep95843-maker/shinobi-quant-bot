@@ -1,8 +1,8 @@
 {
   "trading_day": "2026-12-14",
   "contract_name": "G2MZ6",
-  "timestamp": "2026-12-14 22:04",
-  "round_str": "รอบ 164/164 เวลา 22:00 (เข้า 22:01)",
+  "timestamp": "2026-12-14 22:19",
+  "round_str": "รอบ 167/167 เวลา 22:15 (เข้า 22:16)",
   "daily_open_fut": 3756.3,
   "daily_open_spot": 3733.8,
   "open_locked": true,
@@ -17,36 +17,36 @@
   "sell_2sd": 3807.91,
   "buy_3sd": 3622.64,
   "sell_3sd": 3844.96,
-  "futures_price": 3703.82,
-  "spot_price": 3681.32,
+  "futures_price": 3702.15,
+  "spot_price": 3679.65,
   "diff": 22.5,
-  "atm_iv": 28.73,
-  "vol_settle_atm": 21.92,
-  "intraday_c": 1805,
-  "intraday_p": 1790,
+  "atm_iv": 29.23,
+  "vol_settle_atm": 22.09,
+  "intraday_c": 1981,
+  "intraday_p": 1961,
   "put_wall": 3730.0,
-  "call_wall": 3770.0,
+  "call_wall": 3760.0,
   "max_pain": 3730.0,
   "session_high": 3747.66,
-  "session_low": 3675.47,
+  "session_low": 3671.32,
   "touched_zones": {
     "BUY_1SD": {
       "status": "PASSED",
       "time": "ช่วงก่อนหน้าของวัน",
-      "price": "3,675.47",
+      "price": "3,671.32",
       "zone_px": "3,696.75"
     },
     "PUT_WALL": {
       "status": "PASSED",
       "time": "20:19 น.",
-      "price": "3,675.47",
+      "price": "3,671.32",
       "zone_px": "3,707.50"
     },
     "CALL_WALL": {
-      "status": "TOUCHED",
+      "status": "PASSED",
       "time": "ช่วงก่อนหน้าของวัน",
       "price": "3,747.66",
-      "zone_px": "3,747.50"
+      "zone_px": "3,737.50"
     }
   },
   "eod_scorecard_sent_contract": "",
@@ -67,7 +67,7 @@
     "monthly_max_pain": "3800 (+0.4 SD)",
     "monthly_walls": "3500/4000",
     "all_max_pain": "3800 (+0.4 SD)",
-    "has_cot": true,
+    "has_cot": false,
     "cot_date": "8/12/26",
     "cot_oi": "352,525 (+2,792)",
     "mm_net": "+98,851",
@@ -86,7 +86,7 @@
   },
   "cot_chart_sent_date": "8/12/26",
   "strike_inflow_cum": {},
-  "net_gross_gex_pct": -98.3,
+  "net_gross_gex_pct": -96.7,
   "flow_5m_log": [
     {
       "ts": 1797254018.5,
@@ -231,6 +231,22 @@
       "p": 1790,
       "fut": 3703.82,
       "iv": 28.73
+    },
+    {
+      "ts": 1797261330.7,
+      "hm": "22:15",
+      "c": 1883,
+      "p": 1798,
+      "fut": 3709.7,
+      "iv": 32.13
+    },
+    {
+      "ts": 1797261593.1,
+      "hm": "22:19",
+      "c": 1981,
+      "p": 1961,
+      "fut": 3702.15,
+      "iv": 29.23
     }
   ],
   "magnet_tracker": {
@@ -409,6 +425,26 @@
       "oi_p": 1307,
       "put_wall": 3730.0,
       "call_wall": 3770.0
+    },
+    {
+      "time": "22:19",
+      "round_str": "รอบ 167/167 เวลา 22:15 (เข้า 22:16)",
+      "dte": 0.13,
+      "live_1sd": 20.4,
+      "skew_bias": "PUT_SKEW",
+      "fut": 3702.15,
+      "spot": 3679.65,
+      "delta_from_open": "-54.15",
+      "z_sd": "-1.46SD",
+      "atm_iv": 29.23,
+      "vol_chg": 7.14,
+      "intra_c": 1981,
+      "intra_p": 1961,
+      "intra_pc": 0.99,
+      "oi_c": 380,
+      "oi_p": 1300,
+      "put_wall": 3730.0,
+      "call_wall": 3760.0
     }
   ]
 }
