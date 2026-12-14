@@ -1,22 +1,12 @@
 {
   "trading_day": "2026-12-14",
-<<<<<<< Updated upstream
-  "updated_th": "2026-12-14 20:05",
+  "updated_th": "2026-12-14 20:19",
   "contract": "G2MZ6",
-  "round_str": "รอบ 140/140 เวลา 20:00 (เข้า 20:02)",
-  "dte": 0.23,
-  "dte_lock": false,
-  "open_spot": 3736.3,
-  "spot_now": 3704.02,
-=======
-  "updated_th": "2026-12-14 20:08",
-  "contract": "G2MZ6",
-  "round_str": "รอบ 141/141 เวลา 20:05 (เข้า 20:07)",
+  "round_str": "รอบ 143/143 เวลา 20:15 (เข้า 20:17)",
   "dte": 0.22,
   "dte_lock": false,
   "open_spot": 3736.3,
-  "spot_now": 3707.04,
->>>>>>> Stashed changes
+  "spot_now": 3700.38,
   "put_wall": 3710.0,
   "call_wall": 3780.0,
   "max_pain": 3755.0,
@@ -64,17 +54,6 @@
       "sl_rec1": 3822.91,
       "rec1_tp": 3835.41,
       "status": "FRESH"
-    },
-    {
-      "id": "PUT_WALL",
-      "side": "BUY",
-      "entry": 3710.0,
-      "tp1": 3720.0,
-      "tp2": 3735.0,
-      "sl_normal": 3702.0,
-      "sl_rec1": 3697.5,
-      "rec1_tp": 3685.0,
-      "status": "PASSED"
     },
     {
       "id": "CALL_WALL",

@@ -1,27 +1,12 @@
 [
   {
-    "date": "2026-12-11",
-    "flip": 3795.0,
-    "morning_flip": 3769.9,
-    "scale": 134.0,
-    "cw": 3850.0,
-    "pw": 3730.0,
-    "ng_pct": -49.8,
-    "iv": 20.39
-  },
-  {
     "date": "2026-12-14",
-    "flip": 3771.2,
-    "morning_flip": 3768.7,
+    "flip": 3773.3,
+    "morning_flip": 3773.3,
     "scale": 103.7,
     "cw": 3800.0,
     "pw": 3730.0,
-<<<<<<< Updated upstream
-    "ng_pct": -77.9,
-    "iv": 34.57
-=======
-    "ng_pct": -78.0,
-    "iv": 35.64
->>>>>>> Stashed changes
+    "ng_pct": -90.6,
+    "iv": 35.52
   }
 ]
