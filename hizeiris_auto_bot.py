@@ -5732,6 +5732,100 @@ def compute_institutional_quant_models(
     s1_s4_summary = f"S1 MeanRev `{s1_state}` | S2 Pinning `{s2_state}` | S3 Squeeze `{s3_state}` | S4 Unwind `{s4_state}`"
     meta_filters_summary = f"IV-HV `{f1_iv_hv}` | Gamma `{f2_dte_gam}` | VolExh `{f3_vol_exh}` | Skew `{f4_tail}` | Grid `{f5_grid}`"
 
+    # --- Trading Volatility 5-Module Institutional Layer (Bennett / Natenberg / Taleb / Moontower) ---
+    # 1) Empirical Intraday Spot-Vol Correlation & Beta (beta_sv) from round_history
+    _sv_dx, _sv_dy = [], []
+    if round_history and len(round_history) >= 3:
+        _prev_s, _prev_iv = None, None
+        for _rh in round_history[-48:]:
+            try:
+                _s_val = float(_rh.get("spot", 0.0) or 0.0)
+                _iv_val = float(_rh.get("atm_iv", 0.0) or 0.0)
+                if _s_val > 1000.0 and _iv_val > 1.0:
+                    if _prev_s is not None and _prev_s > 1000.0:
+                        _ds_pct = (_s_val - _prev_s) / _prev_s * 100.0
+                        _div_pt = _iv_val - _prev_iv
+                        if abs(_ds_pct) > 1e-5 and abs(_ds_pct) < 5.0 and abs(_div_pt) < 15.0:
+                            _sv_dx.append(_ds_pct)
+                            _sv_dy.append(_div_pt)
+                    _prev_s, _prev_iv = _s_val, _iv_val
+            except Exception:
+                continue
+    if len(_sv_dx) >= 4:
+        _mx = sum(_sv_dx) / len(_sv_dx)
+        _my = sum(_sv_dy) / len(_sv_dy)
+        _cov = sum((x - _mx) * (y - _my) for x, y in zip(_sv_dx, _sv_dy))
+        _vx = sum((x - _mx) ** 2 for x in _sv_dx)
+        _vy = sum((y - _my) ** 2 for y in _sv_dy)
+        spot_vol_corr = round(_cov / math.sqrt(_vx * _vy), 3) if (_vx > 1e-12 and _vy > 1e-12) else 0.0
+        spot_vol_beta = round(_cov / _vx, 3) if _vx > 1e-12 else 0.0
+    else:
+        spot_vol_corr, spot_vol_beta = 0.0, 0.0
+
+    # 2) 4-Dimension VRP Verdict (Level + Term Structure + Skew + Spot-Vol)
+    _vrp_flags = []
+    if vrp_yz <= -1.0:
+        _vrp_flags.append("NEG_VRP")
+    if net_gross_gex_pct <= -10.0:
+        _vrp_flags.append("NEG_GEX")
+    if term_spread >= 1.5:
+        _vrp_flags.append("BACKWARDATION")
+    if rr_25d >= 1.5 or gold_call_skew_guard:
+        _vrp_flags.append("RIGHT_TAIL_SKEW")
+    if spot_vol_corr >= 0.25 and z_move > 0.5:
+        _vrp_flags.append("SPOT_UP_VOL_UP")
+
+    if "BACKWARDATION" in _vrp_flags:
+        vrp_4d_verdict = "EVENT_CRUSH_WAIT"
+    elif "NEG_VRP" in _vrp_flags and "NEG_GEX" in _vrp_flags:
+        vrp_4d_verdict = "MOMENTUM_BREAKOUT_GUARD"
+    elif "RIGHT_TAIL_SKEW" in _vrp_flags or "SPOT_UP_VOL_UP" in _vrp_flags:
+        vrp_4d_verdict = "RIGHT_TAIL_SQUEEZE_CAUTION"
+    elif vrp_yz >= 2.0 and net_gross_gex_pct > -10.0:
+        vrp_4d_verdict = "MEAN_REVERSION_FAVORED"
+    else:
+        vrp_4d_verdict = "MIXED_REGIME"
+
+    # 3) Event Volatility & Post-Event IV Crush Extractor (sigma_total^2*T = sigma_base^2*(T-1) + sigma_event^2)
+    _base_iv_ref = max(5.0, min(float(garch_vol or snap.atm_iv), float(rv_yz or snap.atm_iv), float(snap.atm_iv)))
+    _t_dte = max(0.25, float(snap.dte or 1.0))
+    _tot_ev_var = ((float(snap.atm_iv) / 100.0) ** 2 / 252.0) * _t_dte
+    _non_ev_var = ((_base_iv_ref / 100.0) ** 2 / 252.0) * max(0.0, _t_dte - 1.0)
+    _ev_var_1d = max((_base_iv_ref / 100.0) ** 2 / 252.0, _tot_ev_var - _non_ev_var)
+    event_1sd_pts = round(spot * math.sqrt(_ev_var_1d), 2)
+    event_iv_crush_pts = round(-max(0.0, float(snap.atm_iv) - _base_iv_ref), 2)
+
+    # 4) Remaining Implied Move Cone & Intraday Vol Quota Used %
+    _r1sd = float((exact_calc.get("sd_table_exact") or {}).get("range_1sd", 0.0) or 0.0)
+    vol_quota_used_pct = round((abs(spot - float(exact_calc.get("open_spot", spot))) / _r1sd) * 100.0, 1) if _r1sd > 1.0 else 0.0
+    _rem_frac = max(0.08, min(1.0, float(snap.dte or 1.0) % 1.0 if float(snap.dte or 1.0) >= 1.0 else float(snap.dte or 0.5)))
+    rem_move_1sd_pts = round(_r1sd * math.sqrt(_rem_frac), 2) if _r1sd > 1.0 else 0.0
+
+    # 5) Analytical Black-76 Speed/Zomma Gamma Fragility + Model-Free IV (MFIV) Wing Convexity Proxy
+    _sig_dec = max(0.05, float(snap.atm_iv) / 100.0)
+    _t_yr = max(1.0 / 252.0, _t_dte / 252.0)
+    _d1_proxy = (abs(z_move) * _sig_dec * math.sqrt(_t_yr)) / max(_sig_dec * math.sqrt(_t_yr), 1e-6)
+    _speed_factor = abs(1.0 + _d1_proxy / max(_sig_dec * math.sqrt(_t_yr), 0.01))
+    _zomma_factor = abs((_d1_proxy ** 2 - 1.0) / max(_sig_dec, 0.05))
+    gamma_fragility_score = round(min(100.0, (abs(net_gex_m) * 0.15) * (1.0 / math.sqrt(_t_dte)) * (1.0 + abs(float(snap.vol_chg or 0.0)) * 0.2)), 1)
+    if _t_dte <= 0.5 or (abs(float(snap.vol_chg or 0.0)) >= 2.0 and net_gross_gex_pct <= -10.0):
+        gamma_fragility_tag = "HIGH_FRAGILITY"
+    elif _t_dte <= 1.2 or abs(float(snap.vol_chg or 0.0)) >= 1.0:
+        gamma_fragility_tag = "ELEVATED_ZOMMA"
+    else:
+        gamma_fragility_tag = "STABLE_GAMMA"
+
+    _mfiv_var = max(25.0, float(snap.atm_iv) ** 2 + 2.0 * max(0.0, float(bf_25d)) * float(snap.atm_iv) + 0.5 * (float(rr_25d) ** 2))
+    mfiv_proxy_pct = round(math.sqrt(_mfiv_var), 2)
+    mfiv_spread_pct = round(mfiv_proxy_pct - float(snap.atm_iv), 2)
+
+    tv_5mod_summary = (
+        f"4D-VRP `{vrp_4d_verdict}` | Spot-Vol `r={spot_vol_corr:+.2f}, β={spot_vol_beta:+.2f}` | "
+        f"Event1SD `±{event_1sd_pts:.1f}` (Crush `{event_iv_crush_pts:+.1f}%`) | "
+        f"Quota `{vol_quota_used_pct:.0f}%` (Rem `±{rem_move_1sd_pts:.1f}`) | "
+        f"Speed/Zomma `{gamma_fragility_tag}` | MFIV `{mfiv_proxy_pct:.2f}%` (`{mfiv_spread_pct:+.2f}%`)"
+    )
+
     return {
         "rv_12h": rv_12h,
         "rv_yz": rv_yz,
@@ -5782,6 +5876,18 @@ def compute_institutional_quant_models(
         "anchor_25": anchor_25,
         "s1_s4_summary": s1_s4_summary,
         "meta_filters_summary": meta_filters_summary,
+        "spot_vol_corr": spot_vol_corr,
+        "spot_vol_beta": spot_vol_beta,
+        "vrp_4d_verdict": vrp_4d_verdict,
+        "event_1sd_pts": event_1sd_pts,
+        "event_iv_crush_pts": event_iv_crush_pts,
+        "vol_quota_used_pct": vol_quota_used_pct,
+        "rem_move_1sd_pts": rem_move_1sd_pts,
+        "gamma_fragility_score": gamma_fragility_score,
+        "gamma_fragility_tag": gamma_fragility_tag,
+        "mfiv_proxy_pct": mfiv_proxy_pct,
+        "mfiv_spread_pct": mfiv_spread_pct,
+        "tv_5mod_summary": tv_5mod_summary,
     }
 
 
@@ -6262,6 +6368,7 @@ def _build_institutional_deterministic_verdict(
         f"`VRP {vrp_val:+.2f}%` (`YZ-HV {float(iq.get('rv_yz', iq['rv_12h'])):.2f}%`, `YZ-VRP {float(iq.get('vrp_yz', vrp_val)):+.2f}%`, {vrp_read}) | "
         f"`RS_t {float(iq.get('rs_norm', 0.0)):+.2f}` ({iq.get('rs_state', 'TWO_SIDED')}) | "
         f"`25D RR {iq['rr_25d']:+.2f}%` ({iq.get('call_skew_guard_tag', 'NORMAL_SKEW')}, `ΔSurface {iq['parallel_repricing']:+.2f}%` vs `Drift {iq['skew_drift']:+.2f}%`) | "
+        f"Volatility Desk: {iq.get('tv_5mod_summary', '-')} | "
         f"ภาพใหญ่: {(macro_cot_oi or {}).get('cot_bias', 'กลางกรอบ')} (เดือน {(macro_cot_oi or {}).get('monthly_contract', 'OGF')} MP {(macro_cot_oi or {}).get('monthly_max_pain', '-')}) -> "
         f"ยึดกฎ First Touch เฉพาะด่านสดใหม่และคุม SL 8 จุดตามกรอบวิจัยอย่างเคร่งครัด"
     )
@@ -6311,6 +6418,7 @@ def synthesize_full_report_messages(
         f"US Macro News Guard: {ng.get('ai_note', 'None')}\n"
         f"S1-S4 Breakdown: {iq.get('s1_s4_summary', '-')}\n"
         f"5 Quant Meta-Filters: {iq.get('meta_filters_summary', '-')}\n"
+        f"Trading Volatility 5-Module Layer (4D-VRP/Event/Quota/Zomma/MFIV): {iq.get('tv_5mod_summary', '-')}\n"
         f"Capital Flow & Net/Gross GEX: {cf.get('regime_tag', '-')} | {cf.get('flow_verdict', '-')} | Inflow Strikes: {cf.get('cum_top_str', '-')}\n"
         f"5m->15m/30m Call/Put Velocity: {cf.get('flow_5m_summary', '-')}\n"
         f"Walls: PutWall {ws['put_wall_spot']:.2f} | MaxPain {ws['max_pain_spot']:.2f} | CallWall {ws['call_wall_spot']:.2f}\n"
@@ -6614,6 +6722,13 @@ def write_mt5_signal_files(
         f"LIVE_IV={float(snap.atm_iv or 0.0):.2f}",
         f"DELTA_IV={float(snap.atm_iv or 0.0) - float(exact_calc.get('open_iv', snap.atm_iv or 0.0)):+.2f}",
         f"VRP={float((inst_quant or {}).get('vrp', 0.0)):+.2f}",
+        f"VRP_4D_VERDICT={str((inst_quant or {}).get('vrp_4d_verdict', 'MIXED_REGIME'))}",
+        f"SPOT_VOL_BETA={float((inst_quant or {}).get('spot_vol_beta', 0.0)):+.3f}",
+        f"EVENT_1SD_PTS={float((inst_quant or {}).get('event_1sd_pts', 0.0)):.2f}",
+        f"EVENT_IV_CRUSH={float((inst_quant or {}).get('event_iv_crush_pts', 0.0)):+.2f}",
+        f"VOL_QUOTA_PCT={float((inst_quant or {}).get('vol_quota_used_pct', 0.0)):.1f}",
+        f"GAMMA_FRAGILITY={str((inst_quant or {}).get('gamma_fragility_tag', 'STABLE_GAMMA'))}",
+        f"MFIV_PROXY={float((inst_quant or {}).get('mfiv_proxy_pct', 0.0)):.2f}",
         f"FLOW_15M_DIR={str((capital_flow or {}).get('flow_15m_dir', 'NEUTRAL'))}",
         f"SCORE_5PILLAR={int((inst_quant or {}).get('confluence_score', 0))}",
         f"INTRA_CALL={int(snap.intraday_c or 0)}",
