@@ -1,8 +1,8 @@
 {
   "trading_day": "2026-12-16",
   "contract_name": "G3WZ6",
-  "timestamp": "2026-12-16 20:49",
-  "round_str": "รอบ 151/151 เวลา 20:45 (เข้า 20:47)",
+  "timestamp": "2026-12-16 21:04",
+  "round_str": "รอบ 154/154 เวลา 21:00 (เข้า 21:01)",
   "daily_open_fut": 3725.0,
   "daily_open_spot": 3705.0,
   "open_locked": true,
@@ -17,16 +17,16 @@
   "sell_2sd": 3804.26,
   "buy_3sd": 3556.1,
   "sell_3sd": 3853.9,
-  "futures_price": 3662.15,
-  "spot_price": 3642.15,
+  "futures_price": 3661.03,
+  "spot_price": 3641.03,
   "diff": 20.0,
-  "atm_iv": 45.5,
-  "vol_settle_atm": 38.25,
-  "intraday_c": 1897,
-  "intraday_p": 1173,
+  "atm_iv": 38.01,
+  "vol_settle_atm": 38.33,
+  "intraday_c": 1692,
+  "intraday_p": 1208,
   "put_wall": 3675.0,
-  "call_wall": 3750.0,
-  "max_pain": 3725.0,
+  "call_wall": 3740.0,
+  "max_pain": 3715.0,
   "session_high": 3704.21,
   "session_low": 3625.43,
   "touched_zones": {
@@ -80,7 +80,7 @@
   },
   "cot_chart_sent_date": "",
   "strike_inflow_cum": {},
-  "net_gross_gex_pct": -96.5,
+  "net_gross_gex_pct": -98.7,
   "flow_5m_log": [
     {
       "ts": 1797423605.8,
@@ -225,6 +225,30 @@
       "p": 1173,
       "fut": 3662.15,
       "iv": 45.5
+    },
+    {
+      "ts": 1797429324.8,
+      "hm": "20:55",
+      "c": 1952,
+      "p": 1185,
+      "fut": 3647.7,
+      "iv": 44.65
+    },
+    {
+      "ts": 1797429643.3,
+      "hm": "21:00",
+      "c": 1684,
+      "p": 1203,
+      "fut": 3647.8,
+      "iv": 39.08
+    },
+    {
+      "ts": 1797429895.0,
+      "hm": "21:04",
+      "c": 1692,
+      "p": 1208,
+      "fut": 3661.03,
+      "iv": 38.01
     }
   ],
   "magnet_tracker": {
@@ -383,6 +407,26 @@
       "oi_p": 1743,
       "put_wall": 3675.0,
       "call_wall": 3750.0
+    },
+    {
+      "time": "21:04",
+      "round_str": "รอบ 154/154 เวลา 21:00 (เข้า 21:01)",
+      "dte": 0.19,
+      "live_1sd": 31.7,
+      "skew_bias": "CALL_SKEW",
+      "fut": 3661.03,
+      "spot": 3641.03,
+      "delta_from_open": "-63.97",
+      "z_sd": "-1.29SD",
+      "atm_iv": 38.01,
+      "vol_chg": -0.32,
+      "intra_c": 1692,
+      "intra_p": 1208,
+      "intra_pc": 0.71,
+      "oi_c": 344,
+      "oi_p": 1550,
+      "put_wall": 3675.0,
+      "call_wall": 3740.0
     }
   ]
 }
