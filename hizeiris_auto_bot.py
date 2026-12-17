@@ -6646,7 +6646,8 @@ def write_mt5_signal_files(
     zones = exact_calc["six_zone_plans"]
     tactical = exact_calc["tactical_tickets"]
     overnight_pause = is_post_expiry_overnight_pause()
-    dte_lock = 1 if (snap.dte < 0.04 or overnight_pause) else 0
+    # Only lock DTE_LOCK when DTE < 0.04; MT5 EA already enforces 01:30-06:30 TH night pause via its own live clock
+    dte_lock = 1 if (snap.dte < 0.04) else 0
 
     def _find_wall_ticket(side_tickets: List[Dict], kw: str) -> Optional[Dict]:
         for t in side_tickets:
