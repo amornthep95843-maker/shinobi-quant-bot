@@ -1,8 +1,8 @@
 {
   "trading_day": "2026-12-17",
   "contract_name": "G3RZ6",
-  "timestamp": "2026-12-17 16:37",
-  "round_str": "รอบ 121/121",
+  "timestamp": "2026-12-17 17:07",
+  "round_str": "รอบ 123/123",
   "daily_open_fut": 3675.7,
   "daily_open_spot": 3655.7,
   "open_locked": true,
@@ -17,13 +17,13 @@
   "sell_2sd": 3757.99,
   "buy_3sd": 3502.27,
   "sell_3sd": 3809.13,
-  "futures_price": 3702.89,
-  "spot_price": 3682.89,
+  "futures_price": 3700.85,
+  "spot_price": 3680.85,
   "diff": 20.0,
   "atm_iv": 33.39,
-  "vol_settle_atm": 32.46,
-  "intraday_c": 1084,
-  "intraday_p": 795,
+  "vol_settle_atm": 32.49,
+  "intraday_c": 1120,
+  "intraday_p": 846,
   "put_wall": 3600.0,
   "call_wall": 3700.0,
   "max_pain": 3700.0,
@@ -55,7 +55,7 @@
     "monthly_max_pain": "3800 (+0.6 SD)",
     "monthly_walls": "3500/4000",
     "all_max_pain": "3785 (+0.5 SD)",
-    "has_cot": false,
+    "has_cot": true,
     "cot_date": "8/12/26",
     "cot_oi": "352,525 (+2,792)",
     "mm_net": "+98,851",
@@ -74,7 +74,7 @@
   },
   "cot_chart_sent_date": "8/12/26",
   "strike_inflow_cum": {},
-  "net_gross_gex_pct": 93.0,
+  "net_gross_gex_pct": 94.9,
   "flow_5m_log": [
     {
       "ts": 1797462064.6,
@@ -378,6 +378,46 @@
       "c": 1084,
       "p": 795,
       "fut": 3702.89,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797500627.1,
+      "hm": "16:43",
+      "c": 1084,
+      "p": 795,
+      "fut": 3698.6,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797500941.2,
+      "hm": "16:49",
+      "c": 1087,
+      "p": 841,
+      "fut": 3701.1,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797501255.3,
+      "hm": "16:54",
+      "c": 1087,
+      "p": 841,
+      "fut": 3701.1,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797501569.5,
+      "hm": "16:59",
+      "c": 1087,
+      "p": 841,
+      "fut": 3701.1,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797502071.9,
+      "hm": "17:07",
+      "c": 1120,
+      "p": 846,
+      "fut": 3700.85,
       "iv": 33.39
     }
   ],
@@ -955,6 +995,26 @@
       "intra_pc": 0.73,
       "oi_c": 2254,
       "oi_p": 2083,
+      "put_wall": 3600.0,
+      "call_wall": 3700.0
+    },
+    {
+      "time": "17:07",
+      "round_str": "รอบ 123/123",
+      "dte": 0.35,
+      "live_1sd": 38.3,
+      "skew_bias": "BALANCED",
+      "fut": 3700.85,
+      "spot": 3680.85,
+      "delta_from_open": "+25.15",
+      "z_sd": "+0.49SD",
+      "atm_iv": 33.39,
+      "vol_chg": 0.9,
+      "intra_c": 1120,
+      "intra_p": 846,
+      "intra_pc": 0.76,
+      "oi_c": 2254,
+      "oi_p": 2075,
       "put_wall": 3600.0,
       "call_wall": 3700.0
     }
