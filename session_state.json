@@ -1,8 +1,8 @@
 {
   "trading_day": "2026-12-17",
   "contract_name": "G3RZ6",
-  "timestamp": "2026-12-17 16:07",
-  "round_str": "รอบ 119/119",
+  "timestamp": "2026-12-17 16:37",
+  "round_str": "รอบ 121/121",
   "daily_open_fut": 3675.7,
   "daily_open_spot": 3655.7,
   "open_locked": true,
@@ -17,13 +17,13 @@
   "sell_2sd": 3757.99,
   "buy_3sd": 3502.27,
   "sell_3sd": 3809.13,
-  "futures_price": 3696.61,
-  "spot_price": 3676.61,
+  "futures_price": 3702.89,
+  "spot_price": 3682.89,
   "diff": 20.0,
   "atm_iv": 33.39,
-  "vol_settle_atm": 32.44,
-  "intraday_c": 1039,
-  "intraday_p": 792,
+  "vol_settle_atm": 32.46,
+  "intraday_c": 1084,
+  "intraday_p": 795,
   "put_wall": 3600.0,
   "call_wall": 3700.0,
   "max_pain": 3700.0,
@@ -74,7 +74,7 @@
   },
   "cot_chart_sent_date": "8/12/26",
   "strike_inflow_cum": {},
-  "net_gross_gex_pct": 91.1,
+  "net_gross_gex_pct": 93.0,
   "flow_5m_log": [
     {
       "ts": 1797462064.6,
@@ -338,6 +338,46 @@
       "c": 1039,
       "p": 792,
       "fut": 3696.61,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797498832.5,
+      "hm": "16:13",
+      "c": 1039,
+      "p": 792,
+      "fut": 3697.4,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797499149.4,
+      "hm": "16:19",
+      "c": 1054,
+      "p": 778,
+      "fut": 3696.1,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797499463.3,
+      "hm": "16:24",
+      "c": 1054,
+      "p": 778,
+      "fut": 3696.1,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797499776.9,
+      "hm": "16:29",
+      "c": 1054,
+      "p": 778,
+      "fut": 3696.1,
+      "iv": 33.39
+    },
+    {
+      "ts": 1797500269.2,
+      "hm": "16:37",
+      "c": 1084,
+      "p": 795,
+      "fut": 3702.89,
       "iv": 33.39
     }
   ],
@@ -895,6 +935,26 @@
       "intra_pc": 0.76,
       "oi_c": 2254,
       "oi_p": 2114,
+      "put_wall": 3600.0,
+      "call_wall": 3700.0
+    },
+    {
+      "time": "16:37",
+      "round_str": "รอบ 121/121",
+      "dte": 0.37,
+      "live_1sd": 39.3,
+      "skew_bias": "BALANCED",
+      "fut": 3702.89,
+      "spot": 3682.89,
+      "delta_from_open": "+27.19",
+      "z_sd": "+0.53SD",
+      "atm_iv": 33.39,
+      "vol_chg": 0.93,
+      "intra_c": 1084,
+      "intra_p": 795,
+      "intra_pc": 0.73,
+      "oi_c": 2254,
+      "oi_p": 2083,
       "put_wall": 3600.0,
       "call_wall": 3700.0
     }
