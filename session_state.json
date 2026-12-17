@@ -1,8 +1,8 @@
 {
   "trading_day": "2026-12-17",
   "contract_name": "G3RZ6",
-  "timestamp": "2026-12-18 00:34",
-  "round_str": "รอบ 194/194 เวลา 00:30 (เข้า 00:31)",
+  "timestamp": "2026-12-18 01:04",
+  "round_str": "รอบ 196/196 เวลา 01:00 (เข้า 01:01)",
   "daily_open_fut": 3675.7,
   "daily_open_spot": 3655.7,
   "open_locked": true,
@@ -17,38 +17,54 @@
   "sell_2sd": 3757.99,
   "buy_3sd": 3502.27,
   "sell_3sd": 3809.13,
-  "futures_price": 3719.03,
-  "spot_price": 3699.03,
+  "futures_price": 3731.5,
+  "spot_price": 3711.5,
   "diff": 20.0,
-  "atm_iv": 20.99,
-  "vol_settle_atm": 32.61,
-  "intraday_c": 2107,
-  "intraday_p": 1109,
-  "put_wall": 3700.0,
-  "call_wall": 3700.0,
-  "max_pain": 3700.0,
-  "session_high": 3700.72,
+  "atm_iv": 26.58,
+  "vol_settle_atm": 33.5,
+  "intraday_c": 1566,
+  "intraday_p": 207,
+  "put_wall": 3710.0,
+  "call_wall": 3725.0,
+  "max_pain": 3720.0,
+  "session_high": 3712.28,
   "session_low": 3653.01,
   "touched_zones": {
     "PUT_WALL": {
       "status": "PASSED",
       "time": "ช่วงก่อนหน้าของวัน",
       "price": "3,653.01",
-      "zone_px": "3,680.00"
+      "zone_px": "3,690.00"
+    },
+    "SELL_1SD": {
+      "status": "TOUCHED",
+      "time": "01:04 น.",
+      "price": "3,712.28",
+      "zone_px": "3,706.84"
     },
     "CALL_WALL": {
-      "status": "PASSED",
+      "status": "TOUCHED",
       "time": "19:22 น.",
-      "price": "3,700.72",
-      "zone_px": "3,680.00"
+      "price": "3,712.28",
+      "zone_px": "3,705.00"
     }
   },
-  "eod_scorecard_sent_contract": "",
+  "eod_scorecard_sent_contract": "G3RZ6",
   "signal_ledger": {
     "wins": 3,
     "losses": 0,
-    "open": [],
-    "summary_str": "`100.0%` (`3/3` | รอผล `0`)"
+    "open": [
+      {
+        "day": "2026-12-17",
+        "contract": "G3RZ6",
+        "zone_id": "SELL_1SD",
+        "side": "SELL",
+        "entry": 3706.84,
+        "tp1": 3698.84,
+        "sl": 3714.84
+      }
+    ],
+    "summary_str": "`100.0%` (`3/3` | รอผล `1`)"
   },
   "macro_cot_oi": {
     "has_oi_all": true,
@@ -80,48 +96,8 @@
   },
   "cot_chart_sent_date": "8/12/26",
   "strike_inflow_cum": {},
-  "net_gross_gex_pct": 25.2,
+  "net_gross_gex_pct": 97.4,
   "flow_5m_log": [
-    {
-      "ts": 1797497608.0,
-      "hm": "15:53",
-      "c": 967,
-      "p": 770,
-      "fut": 3691.6,
-      "iv": 33.39
-    },
-    {
-      "ts": 1797497922.6,
-      "hm": "15:58",
-      "c": 967,
-      "p": 770,
-      "fut": 3691.6,
-      "iv": 33.39
-    },
-    {
-      "ts": 1797498475.3,
-      "hm": "16:07",
-      "c": 1039,
-      "p": 792,
-      "fut": 3696.61,
-      "iv": 33.39
-    },
-    {
-      "ts": 1797498832.5,
-      "hm": "16:13",
-      "c": 1039,
-      "p": 792,
-      "fut": 3697.4,
-      "iv": 33.39
-    },
-    {
-      "ts": 1797499149.4,
-      "hm": "16:19",
-      "c": 1054,
-      "p": 778,
-      "fut": 3696.1,
-      "iv": 33.39
-    },
     {
       "ts": 1797499463.3,
       "hm": "16:24",
@@ -465,6 +441,46 @@
       "p": 1109,
       "fut": 3719.03,
       "iv": 20.99
+    },
+    {
+      "ts": 1797529253.7,
+      "hm": "00:40",
+      "c": 2107,
+      "p": 1109,
+      "fut": 3706.2,
+      "iv": 20.99
+    },
+    {
+      "ts": 1797529567.1,
+      "hm": "00:46",
+      "c": 2107,
+      "p": 1109,
+      "fut": 3706.2,
+      "iv": 20.99
+    },
+    {
+      "ts": 1797529881.1,
+      "hm": "00:51",
+      "c": 2071,
+      "p": 391,
+      "fut": 3718.4,
+      "iv": 20.32
+    },
+    {
+      "ts": 1797530202.6,
+      "hm": "00:56",
+      "c": 2071,
+      "p": 391,
+      "fut": 3718.4,
+      "iv": 20.32
+    },
+    {
+      "ts": 1797530696.4,
+      "hm": "01:04",
+      "c": 1566,
+      "p": 207,
+      "fut": 3731.5,
+      "iv": 26.58
     }
   ],
   "magnet_tracker": {
@@ -1383,6 +1399,26 @@
       "oi_p": 536,
       "put_wall": 3700.0,
       "call_wall": 3700.0
+    },
+    {
+      "time": "01:04",
+      "round_str": "รอบ 196/196 เวลา 01:00 (เข้า 01:01)",
+      "dte": 0.02,
+      "live_1sd": 11.6,
+      "skew_bias": "CALL_SKEW",
+      "fut": 3731.5,
+      "spot": 3711.5,
+      "delta_from_open": "+55.80",
+      "z_sd": "+1.09SD",
+      "atm_iv": 26.58,
+      "vol_chg": -6.92,
+      "intra_c": 1566,
+      "intra_p": 207,
+      "intra_pc": 0.13,
+      "oi_c": 486,
+      "oi_p": 120,
+      "put_wall": 3710.0,
+      "call_wall": 3725.0
     }
   ]
 }
