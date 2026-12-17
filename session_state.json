@@ -1,13 +1,13 @@
 {
   "trading_day": "2026-12-17",
   "contract_name": "OG3Z6",
-  "timestamp": "2026-12-18 03:34",
-  "round_str": "รอบ 76/76 เวลา 03:30 (เข้า 03:32)",
+  "timestamp": "2026-12-18 04:04",
+  "round_str": "รอบ 78/78 เวลา 04:00 (เข้า 04:02)",
   "daily_open_fut": 3697.9,
   "daily_open_spot": 3677.9,
   "open_locked": true,
   "open_verified_date": "2026-12-17",
-  "open_source": "ราคาเปิดทางการแท็บ SD·diff (2026-12-17)",
+  "open_source": "ล็อกราคาเปิดเช้าของวันเดิม (3697.90) [Anti-Drift Lock]",
   "open_iv": 30.54,
   "fixed_dte": 0.8,
   "range_1sd": 52.87,
@@ -17,18 +17,18 @@
   "sell_2sd": 3783.64,
   "buy_3sd": 3519.29,
   "sell_3sd": 3836.51,
-  "futures_price": 3730.15,
-  "spot_price": 3710.15,
+  "futures_price": 3721.34,
+  "spot_price": 3701.34,
   "diff": 20.0,
-  "atm_iv": 31.15,
-  "vol_settle_atm": 31.29,
-  "intraday_c": 4956,
-  "intraday_p": 5482,
+  "atm_iv": 31.68,
+  "vol_settle_atm": 31.26,
+  "intraday_c": 4979,
+  "intraday_p": 5552,
   "put_wall": 3600.0,
   "call_wall": 3750.0,
   "max_pain": 3700.0,
   "session_high": 3710.15,
-  "session_low": 3710.15,
+  "session_low": 3701.34,
   "touched_zones": {},
   "eod_scorecard_sent_contract": "",
   "signal_ledger": {
@@ -67,7 +67,7 @@
   },
   "cot_chart_sent_date": "",
   "strike_inflow_cum": {},
-  "net_gross_gex_pct": 87.6,
+  "net_gross_gex_pct": 85.2,
   "flow_5m_log": [
     {
       "ts": 1797538638.9,
@@ -100,6 +100,46 @@
       "p": 5482,
       "fut": 3730.15,
       "iv": 31.15
+    },
+    {
+      "ts": 1797540011.0,
+      "hm": "03:40",
+      "c": 4956,
+      "p": 5482,
+      "fut": 3727.6,
+      "iv": 31.15
+    },
+    {
+      "ts": 1797540326.3,
+      "hm": "03:45",
+      "c": 4956,
+      "p": 5482,
+      "fut": 3727.6,
+      "iv": 31.15
+    },
+    {
+      "ts": 1797540641.7,
+      "hm": "03:50",
+      "c": 4980,
+      "p": 5508,
+      "fut": 3731.1,
+      "iv": 31.69
+    },
+    {
+      "ts": 1797540961.8,
+      "hm": "03:56",
+      "c": 4980,
+      "p": 5508,
+      "fut": 3731.1,
+      "iv": 31.69
+    },
+    {
+      "ts": 1797541497.1,
+      "hm": "04:04",
+      "c": 4979,
+      "p": 5552,
+      "fut": 3721.34,
+      "iv": 31.68
     }
   ],
   "magnet_tracker": {
@@ -135,6 +175,26 @@
       "intra_pc": 1.11,
       "oi_c": 4269,
       "oi_p": 3193,
+      "put_wall": 3600.0,
+      "call_wall": 3750.0
+    },
+    {
+      "time": "04:04",
+      "round_str": "รอบ 78/78 เวลา 04:00 (เข้า 04:02)",
+      "dte": 0.89,
+      "live_1sd": 58.2,
+      "skew_bias": "PUT_SKEW",
+      "fut": 3721.34,
+      "spot": 3701.34,
+      "delta_from_open": "+23.44",
+      "z_sd": "+0.44SD",
+      "atm_iv": 31.68,
+      "vol_chg": 0.42,
+      "intra_c": 4979,
+      "intra_p": 5552,
+      "intra_pc": 1.12,
+      "oi_c": 4264,
+      "oi_p": 3212,
       "put_wall": 3600.0,
       "call_wall": 3750.0
     }
