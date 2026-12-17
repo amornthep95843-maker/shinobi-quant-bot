@@ -1,54 +1,35 @@
 {
   "trading_day": "2026-12-17",
-  "contract_name": "G3RZ6",
-  "timestamp": "2026-12-18 01:04",
-  "round_str": "รอบ 196/196 เวลา 01:00 (เข้า 01:01)",
+  "contract_name": "OG3Z6",
+  "timestamp": "2026-12-18 01:34",
+  "round_str": "รอบ 68/68 เวลา 01:30 (เข้า 01:32)",
   "daily_open_fut": 3675.7,
   "daily_open_spot": 3655.7,
   "open_locked": true,
   "open_verified_date": "2026-12-17",
-  "open_source": "ราคาเปิดทางการแท็บ SD·diff (2026-12-17) [Verified Lock]",
-  "open_iv": 29.72,
+  "open_source": "ล็อกราคาเปิดเช้าของวันเดิม (3675.70) [Anti-Drift Lock]",
+  "open_iv": 30.54,
   "fixed_dte": 0.8,
-  "range_1sd": 51.14,
-  "buy_1sd": 3604.56,
-  "sell_1sd": 3706.84,
-  "buy_2sd": 3553.41,
-  "sell_2sd": 3757.99,
-  "buy_3sd": 3502.27,
-  "sell_3sd": 3809.13,
-  "futures_price": 3731.5,
-  "spot_price": 3711.5,
+  "range_1sd": 52.55,
+  "buy_1sd": 3603.15,
+  "sell_1sd": 3708.25,
+  "buy_2sd": 3550.6,
+  "sell_2sd": 3760.8,
+  "buy_3sd": 3498.05,
+  "sell_3sd": 3813.35,
+  "futures_price": 3727.75,
+  "spot_price": 3707.75,
   "diff": 20.0,
-  "atm_iv": 26.58,
-  "vol_settle_atm": 33.5,
-  "intraday_c": 1566,
-  "intraday_p": 207,
-  "put_wall": 3710.0,
-  "call_wall": 3725.0,
-  "max_pain": 3720.0,
-  "session_high": 3712.28,
-  "session_low": 3653.01,
-  "touched_zones": {
-    "PUT_WALL": {
-      "status": "PASSED",
-      "time": "ช่วงก่อนหน้าของวัน",
-      "price": "3,653.01",
-      "zone_px": "3,690.00"
-    },
-    "SELL_1SD": {
-      "status": "TOUCHED",
-      "time": "01:04 น.",
-      "price": "3,712.28",
-      "zone_px": "3,706.84"
-    },
-    "CALL_WALL": {
-      "status": "TOUCHED",
-      "time": "19:22 น.",
-      "price": "3,712.28",
-      "zone_px": "3,705.00"
-    }
-  },
+  "atm_iv": 29.84,
+  "vol_settle_atm": 45.82,
+  "intraday_c": 4208,
+  "intraday_p": 4964,
+  "put_wall": 3600.0,
+  "call_wall": 3750.0,
+  "max_pain": 3700.0,
+  "session_high": 3707.75,
+  "session_low": 3707.75,
+  "touched_zones": {},
   "eod_scorecard_sent_contract": "G3RZ6",
   "signal_ledger": {
     "wins": 3,
@@ -71,13 +52,13 @@
     "today_call_chg": "+1,178",
     "today_put_chg": "+72",
     "oi_zone_str": "3690–3715",
-    "next_contract": "OG3Z6",
+    "next_contract": "G3MZ6",
     "next_max_pain": "3725 (+0.2 SD)",
     "monthly_contract": "OGF7",
     "monthly_max_pain": "3800 (+0.7 SD)",
     "monthly_walls": "3500/4000",
     "all_max_pain": "3785 (+0.6 SD)",
-    "has_cot": false,
+    "has_cot": true,
     "cot_date": "8/12/26",
     "cot_oi": "352,525 (+2,792)",
     "mm_net": "+98,851",
@@ -91,45 +72,13 @@
     "swap_index": 70,
     "cot_bias": "🟢 ฐานรับสถาบัน (กองทุนถูกเขย่าต่ำ + ผู้ผลิต/ดีลเลอร์ปิดชอร์ตหนัก)",
     "cot_bias_code": "BULLISH_FLOOR",
-    "summary_oi_line": "เปลี่ยน OI วันนี้ `C +1,178 / P +72` | โซน `3690–3715` | ถัดไป `OG3Z6` MP `3725 (+0.2 SD)` | ภาพเดือน `OGF7` MP `3800 (+0.7 SD)` (กำแพง `3500/4000`)",
+    "summary_oi_line": "เปลี่ยน OI วันนี้ `C +1,178 / P +72` | โซน `3690–3715` | ถัดไป `G3MZ6` MP `3725 (+0.2 SD)` | ภาพเดือน `OGF7` MP `3800 (+0.7 SD)` (กำแพง `3500/4000`)",
     "summary_cot_line": "COT (8/12/26): กองทุน `+98,851` (`+6,557`, `Idx 7`) | ผู้ผลิต `Idx 100` (`+1,066`) | สวอปดีลเลอร์ `Idx 70` (`-10,739`) -> 🟢 ฐานรับสถาบัน (กองทุนถูกเขย่าต่ำ + ผู้ผลิต/ดีลเลอร์ปิดชอร์ตหนัก)"
   },
   "cot_chart_sent_date": "8/12/26",
   "strike_inflow_cum": {},
-  "net_gross_gex_pct": 97.4,
+  "net_gross_gex_pct": 90.9,
   "flow_5m_log": [
-    {
-      "ts": 1797499463.3,
-      "hm": "16:24",
-      "c": 1054,
-      "p": 778,
-      "fut": 3696.1,
-      "iv": 33.39
-    },
-    {
-      "ts": 1797499776.9,
-      "hm": "16:29",
-      "c": 1054,
-      "p": 778,
-      "fut": 3696.1,
-      "iv": 33.39
-    },
-    {
-      "ts": 1797500269.2,
-      "hm": "16:37",
-      "c": 1084,
-      "p": 795,
-      "fut": 3702.89,
-      "iv": 33.39
-    },
-    {
-      "ts": 1797500627.1,
-      "hm": "16:43",
-      "c": 1084,
-      "p": 795,
-      "fut": 3698.6,
-      "iv": 33.39
-    },
     {
       "ts": 1797500941.2,
       "hm": "16:49",
@@ -481,6 +430,38 @@
       "p": 207,
       "fut": 3731.5,
       "iv": 26.58
+    },
+    {
+      "ts": 1797531057.0,
+      "hm": "01:10",
+      "c": 1566,
+      "p": 207,
+      "fut": 3728.0,
+      "iv": 26.58
+    },
+    {
+      "ts": 1797531370.4,
+      "hm": "01:16",
+      "c": 1566,
+      "p": 207,
+      "fut": 3728.0,
+      "iv": 26.58
+    },
+    {
+      "ts": 1797531994.7,
+      "hm": "01:26",
+      "c": 1098,
+      "p": 159,
+      "fut": 3729.3,
+      "iv": 24.1
+    },
+    {
+      "ts": 1797532496.6,
+      "hm": "01:34",
+      "c": 4208,
+      "p": 4964,
+      "fut": 3727.75,
+      "iv": 29.84
     }
   ],
   "magnet_tracker": {
@@ -497,8 +478,8 @@
     "status": "HIT",
     "hit_time_th": "19:20"
   },
-  "qa_status": "PASS",
-  "qa_passed": "14/14",
+  "qa_status": "CRITICAL_LOCK",
+  "qa_passed": "13/14",
   "round_history": [
     {
       "time": "19:20",
@@ -1419,6 +1400,26 @@
       "oi_p": 120,
       "put_wall": 3710.0,
       "call_wall": 3725.0
+    },
+    {
+      "time": "01:34",
+      "round_str": "รอบ 68/68 เวลา 01:30 (เข้า 01:32)",
+      "dte": 1.0,
+      "live_1sd": 58.3,
+      "skew_bias": "BALANCED",
+      "fut": 3727.75,
+      "spot": 3707.75,
+      "delta_from_open": "+52.05",
+      "z_sd": "+0.99SD",
+      "atm_iv": 29.84,
+      "vol_chg": -15.98,
+      "intra_c": 4208,
+      "intra_p": 4964,
+      "intra_pc": 1.18,
+      "oi_c": 4269,
+      "oi_p": 3187,
+      "put_wall": 3600.0,
+      "call_wall": 3750.0
     }
   ]
 }
