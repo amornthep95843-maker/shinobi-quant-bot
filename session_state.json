@@ -1,8 +1,8 @@
 {
   "trading_day": "2026-12-18",
   "contract_name": "OG3Z6",
-  "timestamp": "2026-12-18 15:04",
-  "round_str": "รอบ 115/115 เวลา 15:00 (เข้า 15:02)",
+  "timestamp": "2026-12-18 15:34",
+  "round_str": "รอบ 117/117 เวลา 15:30 (เข้า 15:32)",
   "daily_open_fut": 3717.5,
   "daily_open_spot": 3697.5,
   "open_locked": true,
@@ -17,13 +17,13 @@
   "sell_2sd": 3807.77,
   "buy_3sd": 3532.09,
   "sell_3sd": 3862.91,
-  "futures_price": 3694.59,
-  "spot_price": 3674.59,
+  "futures_price": 3687.78,
+  "spot_price": 3667.78,
   "diff": 20.0,
   "atm_iv": 34.36,
-  "vol_settle_atm": 36.16,
-  "intraday_c": 945,
-  "intraday_p": 1936,
+  "vol_settle_atm": 36.23,
+  "intraday_c": 952,
+  "intraday_p": 1944,
   "put_wall": 3600.0,
   "call_wall": 3750.0,
   "max_pain": 3710.0,
@@ -38,16 +38,16 @@
     "summary_str": "กำลังเก็บสถิติจริง (รอผล `0` สัญญาณ)"
   },
   "macro_cot_oi": {
-    "has_oi_all": false,
-    "today_call_chg": "-755",
-    "today_put_chg": "-1,026",
-    "oi_zone_str": "3695–3720",
+    "has_oi_all": true,
+    "today_call_chg": "-392",
+    "today_put_chg": "+880",
+    "oi_zone_str": "3700–3725",
     "next_contract": "G3MZ6",
-    "next_max_pain": "3700 (-0.2 SD)",
+    "next_max_pain": "3700 (+0.2 SD)",
     "monthly_contract": "OGF7",
-    "monthly_max_pain": "3800 (+0.6 SD)",
+    "monthly_max_pain": "3800 (+0.8 SD)",
     "monthly_walls": "3500/4000",
-    "all_max_pain": "3790 (+0.5 SD)",
+    "all_max_pain": "3770 (+0.6 SD)",
     "has_cot": false,
     "cot_date": "",
     "cot_oi": "",
@@ -62,12 +62,12 @@
     "swap_index": null,
     "cot_bias": "ยังไม่มีข้อมูล COT",
     "cot_bias_code": "NEUTRAL",
-    "summary_oi_line": "เปลี่ยน OI วันนี้ `C -755 / P -1,026` | โซน `3695–3720` | ถัดไป `G3MZ6` MP `3700 (-0.2 SD)` | ภาพเดือน `OGF7` MP `3800 (+0.6 SD)` (กำแพง `3500/4000`)",
+    "summary_oi_line": "เปลี่ยน OI วันนี้ `C -392 / P +880` | โซน `3700–3725` | ถัดไป `G3MZ6` MP `3700 (+0.2 SD)` | ภาพเดือน `OGF7` MP `3800 (+0.8 SD)` (กำแพง `3500/4000`)",
     "summary_cot_line": "รอซิงก์ข้อมูล COT รายสัปดาห์"
   },
   "cot_chart_sent_date": "",
   "strike_inflow_cum": {},
-  "net_gross_gex_pct": 38.7,
+  "net_gross_gex_pct": 36.2,
   "flow_5m_log": [
     {
       "ts": 1797563577.1,
@@ -292,6 +292,46 @@
       "p": 1936,
       "fut": 3694.59,
       "iv": 34.36
+    },
+    {
+      "ts": 1797581423.7,
+      "hm": "15:10",
+      "c": 945,
+      "p": 1936,
+      "fut": 3688.7,
+      "iv": 34.36
+    },
+    {
+      "ts": 1797581737.5,
+      "hm": "15:15",
+      "c": 945,
+      "p": 1936,
+      "fut": 3688.7,
+      "iv": 34.36
+    },
+    {
+      "ts": 1797582051.2,
+      "hm": "15:20",
+      "c": 963,
+      "p": 1940,
+      "fut": 3693.4,
+      "iv": 34.36
+    },
+    {
+      "ts": 1797582674.9,
+      "hm": "15:31",
+      "c": 963,
+      "p": 1940,
+      "fut": 3693.4,
+      "iv": 34.36
+    },
+    {
+      "ts": 1797582892.9,
+      "hm": "15:34",
+      "c": 952,
+      "p": 1944,
+      "fut": 3687.78,
+      "iv": 34.36
     }
   ],
   "magnet_tracker": {
@@ -428,6 +468,26 @@
       "intra_pc": 2.05,
       "oi_c": 3212,
       "oi_p": 4472,
+      "put_wall": 3600.0,
+      "call_wall": 3750.0
+    },
+    {
+      "time": "15:34",
+      "round_str": "รอบ 117/117 เวลา 15:30 (เข้า 15:32)",
+      "dte": 0.42,
+      "live_1sd": 43.0,
+      "skew_bias": "PUT_SKEW",
+      "fut": 3687.78,
+      "spot": 3667.78,
+      "delta_from_open": "-29.72",
+      "z_sd": "-0.54SD",
+      "atm_iv": 34.36,
+      "vol_chg": -1.87,
+      "intra_c": 952,
+      "intra_p": 1944,
+      "intra_pc": 2.04,
+      "oi_c": 3133,
+      "oi_p": 4458,
       "put_wall": 3600.0,
       "call_wall": 3750.0
     }
