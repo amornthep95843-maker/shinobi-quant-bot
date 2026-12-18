@@ -3114,13 +3114,10 @@ def parse_snapshot_from_dom_text(
         if prev_open_iv > 5.0 and open_iv == 0.0:
             open_iv = prev_open_iv
     elif web_best_open > 0:
-        # ตรงกับตาราง/สมการ/ช่องเปิด และไม่มีป้ายวันเทรดค้างวันเก่า
-        _agree_cnt = sum(
-            1 for v in [sd_diff_open_fut, formula_open_fut, input_open_fut, table_midpoint_open_fut]
-            if _is_valid_gold_price(v, fut_px) and abs(v - web_best_open) <= 1.0
-        )
-        daily_open_fut, open_src = web_best_open, web_best_src
-        open_locked = (_agree_cnt >= 2)
+        # ห้ามล็อก open_locked = True หากยังไม่ยืนยันป้ายวันเทรด (web_date_verified)
+        # เพื่อป้องกันการนำราคาเปิดของเมื่อวาน (เช่น รอบสุดท้าย 04:45) มาล็อกทับเช้าวันใหม่ตอน 06:05 น.
+        daily_open_fut, open_src = web_best_open, f"{web_best_src} [Unverified - Pending New Day]"
+        open_locked = False
     elif prev_same_day:
         daily_open_fut, open_src, open_locked = round(prev_open, 2), f"ล็อกราคาเปิดของวัน ({prev_open:.2f})", False
         if prev_open_iv > 5.0 and open_iv == 0.0:
@@ -7801,10 +7798,10 @@ def run_quant_research_qa_gate(
     ok5 = ("BUY_3SD" not in mt5_body) and ("SELL_3SD" not in mt5_body)
     checks.append(("QA-05", ok5, True, "No ±3SD Blind Pending"))
 
-    # QA-06: DTE < 0.04 & Overnight 01:30-06:29 lock parity
+    # QA-06: DTE < 0.04 two-way lock parity (MT5 EA handles 01:30-06:30 night pause via live clock; bot must NOT false-lock at 06:04!)
     cur_t = now_th()
-    must_lock = (float(snap.dte) < 0.04) or (cur_t.hour == 1 and cur_t.minute >= 30) or (2 <= cur_t.hour <= 5) or (cur_t.hour == 6 and cur_t.minute < 30)
-    ok6 = (not must_lock) or ("DTE_LOCK=1" in mt5_body)
+    must_lock = (float(snap.dte) < 0.04)
+    ok6 = ("DTE_LOCK=1" in mt5_body) if must_lock else ("DTE_LOCK=0" in mt5_body)
     checks.append(("QA-06", ok6, True, f"DTE={snap.dte:.2f} must_lock={must_lock}"))
 
     # QA-07: Institutional metrics bounds
@@ -7927,6 +7924,23 @@ def run_quant_research_qa_gate(
         if ok14 else f"GLITCH_BLOCKED({','.join(_qa14_err) or 'IV_OR_DIFF'})"
     )
     checks.append(("QA-14", ok14, False, qa14_detail))
+
+    # QA-15: Real-Time Morning Rollover & Data Freshness Guard
+    _rnd_str = str(getattr(snap, "round_str", "") or "")
+    _is_post_0630_morning = (cur_t.hour == 6 and cur_t.minute >= 30) or (7 <= cur_t.hour <= 9)
+    _stale_night_round = bool(_is_post_0630_morning and re.search(r"เวลา\s*0[34]:\d{2}", _rnd_str))
+    _open_unverified_late = bool((cur_t.hour >= 7) and (not getattr(snap, "open_locked", False)) and (not CONFIG.get("DRY_RUN")))
+    ok15 = (not _stale_night_round) and (not _open_unverified_late)
+    _qa15_flags = []
+    if _stale_night_round:
+        _qa15_flags.append(f"STALE_NIGHT_ROUND({_rnd_str})")
+    if _open_unverified_late:
+        _qa15_flags.append("OPEN_UNVERIFIED_AFTER_0700")
+    qa15_detail = (
+        f"Rollover/Freshness OK ({_rnd_str or 'LIVE'}, lock={getattr(snap, 'open_locked', False)})"
+        if ok15 else ",".join(_qa15_flags)
+    )
+    checks.append(("QA-15", ok15, False, qa15_detail))
 
     passed_cnt = sum(1 for _, p, _, _ in checks if p)
     total_cnt = len(checks)
@@ -8215,8 +8229,11 @@ def collect_5m_call_put_probe() -> None:
                         return re.sub(rf"^{key}=.*$", f"{key}={val}", body_s, flags=re.MULTILINE)
                     return body_s + f"\n{key}={val}"
                 sig_body = _rep_key(sig_body, "UPDATED_TH", cur.strftime("%Y-%m-%d %H:%M:%S"))
+                if 1500.0 <= spot_5m <= 9000.0:
+                    sig_body = _rep_key(sig_body, "SPOT_NOW", f"{spot_5m:.2f}")
                 if dte_5m > 0.0:
                     sig_body = _rep_key(sig_body, "DTE", f"{dte_5m:.2f}")
+                    sig_body = _rep_key(sig_body, "DTE_LOCK", "1" if dte_5m < 0.04 else "0")
                 if iv_v > 5.0:
                     sig_body = _rep_key(sig_body, "LIVE_IV", f"{iv_v:.2f}")
                     if open_iv_ref > 5.0:
@@ -8231,9 +8248,14 @@ def collect_5m_call_put_probe() -> None:
                     sig_body = _rep_key(sig_body, "INTRA_BARS", "|".join(f"{k},{c},{p}" for k, c, p in _s5_in))
                 if _s5_oi and _s5_oi != _s5_in:
                     sig_body = _rep_key(sig_body, "OI_BARS", "|".join(f"{k},{c},{p}" for k, c, p in _s5_oi))
-                with open("mt5_signal.txt", "w", encoding="utf-8") as f_sig5:
-                    f_sig5.write(sig_body)
-                _push_mt5_signal_to_webhook(sig_body, label=f"5m-{entry['hm']}")
+                # 5m Real-Time Mini-QA Guard: block webhook push if gold price, IV, or ±3SD guard fails
+                _qa5_ok = (1500.0 <= spot_5m <= 9000.0) and (5.0 <= iv_v <= 120.0) and ("BUY_3SD" not in sig_body) and ("SELL_3SD" not in sig_body)
+                if _qa5_ok:
+                    with open("mt5_signal.txt", "w", encoding="utf-8") as f_sig5:
+                        f_sig5.write(sig_body)
+                    _push_mt5_signal_to_webhook(sig_body, label=f"5m-{entry['hm']}")
+                else:
+                    print(f"🛡️ [5m Mini-QA Guard] บล็อกการอัปเดต Real-Time Webhook (Spot={spot_5m}, IV={iv_v})")
             except Exception as e_s5:
                 print(f"⚠️ [5m Signal Sync] ข้ามชั่วคราว: {e_s5}")
     except Exception as e_p5:
